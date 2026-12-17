@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--accent:#fff;--bg:#141414;--bar:#1e1e1e;--tab:#262626;--hi:#fff;--fg:#e8e8e8;--mut:#8a8a8a;--line:#333}
+*{box-sizing:border-box;margin:0;user-select:none}
+body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-serif;height:100vh;overflow:hidden}
+#tabs{display:flex;align-items:flex-end;height:42px;padding:7px 0 0 8px;gap:4px;background:var(--bg)}
+.pbadge{}
+#pbadge{display:none;margin:0 10px 6px -2px;padding:2px 10px;border-radius:10px;background:var(--accent);color:var(--bg);font:600 11px 'Segoe UI',sans-serif;align-self:center;letter-spacing:.03em}
+#pbadge.on{display:block}
+.brand{width:22px;height:22px;margin:0 8px 6px 2px;flex:none;pointer-events:none}
+#list{display:flex;gap:2px;align-items:flex-end;min-width:0;flex:0 1 auto}
+.tab{display:flex;align-items:center;gap:8px;flex:0 1 220px;min-width:40px;height:35px;padding:0 8px 0 12px;background:transparent;border-radius:10px 10px 0 0;color:var(--mut);cursor:default;position:relative}
+.tab:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.tab.on{background:var(--bar);color:var(--hi)}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px;background:radial-gradient(circle at var(--c),transparent 10px,var(--bar) 10.5px)}
+.tab.on::before{left:-10px;--c:0 0}
+.tab.on::after{right:-10px;--c:100% 0}
+.tab.zz span{opacity:.5;font-style:italic}
+.tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab b{width:18px;height:18px;flex:none;border-radius:50%;text-align:center;line-height:17px;font-weight:400;color:var(--mut)}
+.tab b:hover{background:color-mix(in srgb,var(--fg) 20%,transparent);color:var(--fg)}
+#add{width:28px;height:28px;margin-bottom:4px;flex:none;border:0;border-radius:8px;background:none;color:var(--mut);font-size:18px}
+#add:hover,.nav:hover,#win button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
+#grow{flex:1;align-self:stretch;min-width:30px}
+#win{display:flex;align-self:flex-start;height:32px}
+#win button{width:46px;height:32px;border:0;background:none;display:grid;place-items:center;color:color-mix(in srgb,var(--fg) 78%,transparent)}
+#win button:hover,#win button:focus-visible{color:var(--fg)}
+#win button svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
+#win #x:hover{background:#e81123;color:#fff}
+#bar{display:flex;align-items:center;gap:6px;height:46px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line)}
+.nav{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--fg);font-size:16px;display:grid;place-items:center;flex:none}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.omni{flex:1;position:relative;display:flex}
+#star{position:absolute;right:3px;top:0;width:32px;height:32px}
+#star.on svg{fill:var(--accent);stroke:var(--accent)}
+#url{padding-right:42px}
+#url.z{padding-right:104px}
+#zoom{display:none;position:absolute;right:38px;top:4px;height:24px;padding:0 10px;border:0;border-radius:12px;background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg);font:12px 'Segoe UI',sans-serif}
+#zoom.on{display:block}
+#zoom:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
+#url{flex:1;width:100%;height:32px;border:1px solid transparent;border-radius:16px;background:var(--tab);color:var(--fg);padding:0 16px;outline:none;user-select:text;font:inherit}
+#find{display:none;align-items:center;gap:6px;height:44px;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+#find.on{display:flex}
+#fq{width:280px;height:30px;border:1px solid var(--line);border-radius:15px;background:var(--tab);color:var(--fg);padding:0 14px;outline:none;font:inherit;user-select:text}
+#fq:focus{border-color:var(--mut)}
+#fc{color:var(--mut);min-width:90px;padding-left:6px}
+#fc.none{color:#e5484d}
+.dl{position:relative}
+.dl.busy::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+#url:focus{border-color:var(--mut);background:var(--bg)}
+</style></head><body>
+<div id="tabs"><img class="brand" src="__LOGO__"><span id="pbadge">Private</span><div id="list"></div><button id="add" title="New tab (Ctrl+T)">+</button><div id="grow"></div>
+<div id="win"><button id="mn" title="Minimize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="5" x2="9" y2="5"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1.5" y="1.5" width="7" height="7"/></svg></button><button id="x" title="Close"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></button></div></div>
+<div id="bar">
+<button class="nav" id="back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<button class="nav" id="fwd" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="nav" id="rel" title="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+<div class="omni"><input id="url" placeholder="Search or enter address" spellcheck="false" autocomplete="off">
+<button id="zoom" title="Zoom level — click to reset (Ctrl+0)"></button>
+<button class="nav" id="star" title="Bookmark this page (Ctrl+D)"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.1 9.5l6.1-.9z"/></svg></button></div>
+<button class="nav dl" id="menu" title="Menu"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+</div>
+<div id="find"><input id="fq" placeholder="Find in page" spellcheck="false" autocomplete="off"><span id="fc"></span>
+<button class="nav" id="fp" title="Previous (Shift+Enter)"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<button class="nav" id="fn" title="Next (Enter)"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="nav" id="fx" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<script>
+const send=o=>window.ipc.postMessage(JSON.stringify(o));
+const $=id=>document.getElementById(id);
+$('mn').onclick=()=>send({cmd:'min'});
+$('mx').onclick=()=>send({cmd:'max'});
+$('x').onclick=()=>send({cmd:'quit'});
+$('tabs').addEventListener('mousedown',e=>{if(e.button===0&&(e.target.id==='tabs'||e.target.id==='grow'||e.target.id==='list'))send({cmd:'drag'})});
+$('tabs').addEventListener('dblclick',e=>{if(e.target.id==='tabs'||e.target.id==='grow')send({cmd:'max'})});
+const doFind=(back,fresh)=>send({cmd:'find',q:$('fq').value,back,fresh});
+$('fq').addEventListener('input',()=>{$('fc').textContent='';doFind(false,true)});
+$('fq').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){doFind(e.shiftKey,false);e.preventDefault()}
+  if(e.key==='Escape')send({cmd:'findclose'});
+});
+$('fn').onclick=()=>doFind(false,false);
+$('fp').onclick=()=>doFind(true,false);
+$('fx').onclick=()=>send({cmd:'findclose'});
+$('zoom').onclick=()=>send({cmd:'zoomreset'});
+$('menu').onclick=()=>send({cmd:'menu'});
+$('star').onclick=()=>send({cmd:'bookmark'});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>send({cmd:'open',page:b.dataset.open}));
+$('add').onclick=()=>send({cmd:'new'});
+$('back').onclick=()=>send({cmd:'back'});
+$('fwd').onclick=()=>send({cmd:'fwd'});
+$('rel').onclick=()=>send({cmd:'reload'});
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter'){send({cmd:'nav',url:$('url').value});e.target.blur()}});
+$('url').addEventListener('focus',e=>e.target.select());
+addEventListener('keydown',e=>{
+  if(!e.ctrlKey)return;
+  if(e.key==='t'){send({cmd:'new'});e.preventDefault()}
+  if(e.key==='w'){send({cmd:'close'});e.preventDefault()}
+  if(e.shiftKey&&e.key.toLowerCase()==='n'){send({cmd:'private'});e.preventDefault()}
+  if(e.key==='+'||e.key==='='){send({cmd:'zoomin'});e.preventDefault()}
+  if(e.key==='-'||e.key==='_'){send({cmd:'zoomout'});e.preventDefault()}
+  if(e.key==='0'){send({cmd:'zoomreset'});e.preventDefault()}
+  if(e.key==='f'){send({cmd:'findopen'});e.preventDefault()}
+  if(e.key==='j'){send({cmd:'open',page:'downloads'});e.preventDefault()}
+  if(e.key==='h'){send({cmd:'open',page:'history'});e.preventDefault()}
+  if(e.key==='d'){send({cmd:'bookmark'});e.preventDefault()}
+  if(e.key==='l'){$('url').focus();e.preventDefault()}
+});
+window.wave={
+  openFind(){$('find').classList.add('on');$('fq').focus();$('fq').select();if($('fq').value)doFind(false,true)},
+  closeFind(){$('find').classList.remove('on');$('fc').textContent=''},
+  found(n){const c=$('fc');c.classList.toggle('none',n===0&&!!$('fq').value);c.textContent=!$('fq').value?'':n===0?'No matches':n+(n===1?' match':' matches')},
+  focusUrl(){$('url').focus();$('url').select()},
+  max(m){$('mx').innerHTML=m
+    ?'<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="none" stroke="currentColor"><rect x="3" y="1" width="6" height="6"/><path d="M1,3 V9 H7"/></svg>'
+    :'<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="none" stroke="currentColor"><rect x="1.5" y="1.5" width="7" height="7"/></svg>'},state(s){
+  if(s.theme){const r=document.documentElement.style;for(const k of ['bg','bar','tab','fg','mut','line','accent'])r.setProperty('--'+k,s.theme[k]);r.setProperty('--hi',s.theme.fg)}
+  $('star').classList.toggle('on',!!s.bookmarked);$('pbadge').classList.toggle('on',!!s.private);{const z=Math.round(s.zoom||100),b=$('zoom');b.classList.toggle('on',z!==100);b.textContent=z+'%';$('url').classList.toggle('z',z!==100)}$('menu').classList.toggle('busy',s.downloading>0);
+  const l=$('list');l.innerHTML='';
+  for(const t of s.tabs){
+    const d=document.createElement('div');d.className='tab'+(t.id===s.active?' on':'')+(t.sleeping?' zz':'');if(t.sleeping)d.title='Sleeping tab — click to wake';
+    const n=document.createElement('span');n.textContent=t.title||'New Tab';
+    const x=document.createElement('b');x.textContent='×';
+    x.onclick=e=>{e.stopPropagation();send({cmd:'close',id:t.id})};
+    d.onclick=()=>send({cmd:'switch',id:t.id});
+    d.append(n,x);l.append(d);
+  }
+  const a=s.tabs.find(t=>t.id===s.active);
+  if(a&&document.activeElement!==$('url'))$('url').value=a.url||'';
+}};
+send({cmd:'ready'});
+</script></body></html>

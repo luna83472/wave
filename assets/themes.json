@@ -1,0 +1,9 @@
+[
+  {"id":"wave-dark","name":"Wave Dark","bg":"#141414","bar":"#1e1e1e","tab":"#262626","fg":"#e8e8e8","mut":"#8a8a8a","line":"#333333","accent":"#ffffff"},
+  {"id":"midnight","name":"Midnight","bg":"#0a0e1f","bar":"#121833","tab":"#1b2347","fg":"#e6eaff","mut":"#8791c4","line":"#27305c","accent":"#6c8cff"},
+  {"id":"ocean","name":"Ocean","bg":"#06181f","bar":"#0b2530","tab":"#12384a","fg":"#e2f6fb","mut":"#7fb0bf","line":"#164759","accent":"#2ec4e6"},
+  {"id":"forest","name":"Forest","bg":"#0d1510","bar":"#14211a","tab":"#1d3025","fg":"#e6f2ea","mut":"#82a38e","line":"#27402f","accent":"#4cc77a"},
+  {"id":"sunset","name":"Sunset","bg":"#1a0f14","bar":"#27161d","tab":"#3a2029","fg":"#fbe9e4","mut":"#b8888a","line":"#4a2a35","accent":"#ff7a59"},
+  {"id":"grape","name":"Grape","bg":"#150f1f","bar":"#1f1630","tab":"#2c1f45","fg":"#efe6ff","mut":"#9d89c4","line":"#3b2b5c","accent":"#b479ff"},
+  {"id":"light","name":"Light","bg":"#dfe3e8","bar":"#ffffff","tab":"#eef0f3","fg":"#1b1b1b","mut":"#6a6f76","line":"#c9ced5","accent":"#1a73e8"}
+]
