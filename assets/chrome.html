@@ -8,6 +8,13 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 .pbadge{}
 #pbadge{display:none;margin:0 10px 6px -2px;padding:2px 10px;border-radius:10px;background:var(--accent);color:var(--bg);font:600 11px 'Segoe UI',sans-serif;align-self:center;letter-spacing:.03em}
 #pbadge.on{display:block;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+#lights{display:flex;gap:8px;align-items:center;margin:0 14px 11px 6px;align-self:flex-end;flex:none}
+#lights button{width:12px;height:12px;padding:0;border:1px solid rgba(0,0,0,.18);border-radius:50%;display:grid;place-items:center;cursor:default;transition:filter .15s ease,transform .1s ease}
+#lights #x{background:#ff5f57}#lights #mn{background:#febc2e}#lights #mx{background:#28c840}
+#lights svg{width:8px;height:8px;fill:none;stroke:rgba(0,0,0,.6);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .12s ease}
+#lights:hover svg{opacity:1}
+#lights button:hover{filter:brightness(1.08)}
+#lights button:active{transform:scale(.88);filter:brightness(.85)}
 .brand{width:22px;height:22px;margin:0 8px 6px 2px;flex:none;pointer-events:none}
 #list{display:flex;gap:2px;align-items:flex-end;min-width:0;flex:0 1 auto}
 .tab{display:flex;align-items:center;gap:8px;flex:0 1 220px;min-width:40px;height:35px;padding:0 8px 0 12px;background:transparent;border-radius:10px 10px 0 0;color:var(--mut);cursor:default;position:relative;transform-origin:left bottom;transition:background-color .18s ease,color .18s ease}
@@ -22,13 +29,8 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 .tab b{width:18px;height:18px;flex:none;border-radius:50%;text-align:center;line-height:17px;font-weight:400;color:var(--mut)}
 .tab b:hover{background:color-mix(in srgb,var(--fg) 20%,transparent);color:var(--fg)}
 #add{width:28px;height:28px;margin-bottom:4px;flex:none;border:0;border-radius:8px;background:none;color:var(--mut);font-size:18px}
-#add:hover,.nav:hover,#win button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
+#add:hover,.nav:hover{background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
 #grow{flex:1;align-self:stretch;min-width:30px}
-#win{display:flex;align-self:flex-start;height:36px;margin-top:-7px}
-#win button{width:48px;height:36px;border:0;background:none;display:grid;place-items:center;color:color-mix(in srgb,var(--fg) 85%,transparent)}
-#win button:hover,#win button:focus-visible{color:var(--fg)}
-#win button svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
-#win #x:hover{background:#e81123;color:#fff;border-top-right-radius:8px}
 #bar{display:flex;align-items:center;gap:6px;height:46px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line)}
 .nav{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--fg);font-size:16px;display:grid;place-items:center;flex:none}
 .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -54,7 +56,7 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 #url:focus{border-color:var(--mut);background:var(--bg)}
 body,#tabs,#bar,#find{transition:background-color .25s ease,border-color .25s ease}
 body{animation:fadein .3s ease}
-.nav,#add,#win button,#zoom{transition:background-color .15s ease,color .15s ease,transform .12s ease}
+.nav,#add,#zoom{transition:background-color .15s ease,color .15s ease,transform .12s ease}
 .nav:active,#add:active{transform:scale(.88)}
 .nav svg{transition:fill .2s ease,stroke .2s ease}
 #url{transition:border-color .18s ease,background-color .18s ease,box-shadow .2s ease}
@@ -72,8 +74,8 @@ body{animation:fadein .3s ease}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
-<div id="tabs"><img class="brand" src="__LOGO__"><span id="pbadge">Private</span><div id="list"></div><button id="add" title="New tab (Ctrl+T)">+</button><div id="grow"></div>
-<div id="win"><button id="mn" title="Minimize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M0 5.5H10"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="9" height="9"/></svg></button><button id="x" title="Close"><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></button></div></div>
+<div id="tabs"><div id="lights"><button id="x" title="Close"><svg viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg></button><button id="mn" title="Minimize"><svg viewBox="0 0 10 10"><path d="M2 5h6"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10"><path d="M2.5 7.5V3.5M2.5 7.5h4M7.5 2.5v4M7.5 2.5h-4"/></svg></button></div><img class="brand" src="__LOGO__"><span id="pbadge">Private</span><div id="list"></div><button id="add" title="New tab (Ctrl+T)">+</button><div id="grow"></div>
+</div>
 <div id="bar">
 <button class="nav" id="back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 <button class="nav" id="fwd" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -158,8 +160,8 @@ window.wave={
   found(n){const c=$('fc');c.classList.toggle('none',n===0&&!!$('fq').value);c.textContent=!$('fq').value?'':n===0?'No matches':n+(n===1?' match':' matches')},
   focusUrl(){$('url').focus();$('url').select()},
   max(m){$('mx').innerHTML=m
-    ?'<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M2.5 2.5V.5h7v7h-2"/><rect x=".5" y="2.5" width="7" height="7"/></svg>'
-    :'<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="9" height="9"/></svg>'},state(s){
+    ?'<svg viewBox="0 0 10 10"><path d="M6 2v2.5H3.5M4 8V5.5h2.5"/></svg>'
+    :'<svg viewBox="0 0 10 10"><path d="M2.5 7.5V3.5M2.5 7.5h4M7.5 2.5v4M7.5 2.5h-4"/></svg>'},state(s){
   if(s.theme){const r=document.documentElement.style;for(const k of ['bg','bar','tab','fg','mut','line','accent'])r.setProperty('--'+k,s.theme[k]);r.setProperty('--hi',s.theme.fg)}
   $('star').classList.toggle('on',!!s.bookmarked);$('pbadge').classList.toggle('on',!!s.private);{const z=Math.round(s.zoom||100),b=$('zoom');b.classList.toggle('on',z!==100);b.textContent=z+'%';$('url').classList.toggle('z',z!==100)}$('menu').classList.toggle('busy',s.downloading>0);
   syncTabs(s);

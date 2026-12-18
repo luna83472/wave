@@ -315,12 +315,9 @@ fn make_menu(window: &tao::window::Window, proxy: &Proxy, ctx: &mut WebContext, 
     let p = proxy.clone();
     WebViewBuilder::new_with_web_context(ctx)
         .with_incognito(private)
-        .with_transparent(true)
-        .with_background_color((0, 0, 0, 0))
         .with_bounds(Rect {
-            // 8px of extra room on every side so the rounded corners and shadow can draw
-            position: LogicalPosition::new((s.width - i - w - 10.0 - 8.0).max(0.0), i + TOP - 6.0 - 8.0).into(),
-            size: LogicalSize::new(w + 16.0, h + 16.0).into(),
+            position: LogicalPosition::new((s.width - i - w - 10.0).max(0.0), i + TOP - 6.0).into(),
+            size: LogicalSize::new(w, h).into(),
         })
         .with_html(html)
         .with_ipc_handler(move |r| {
