@@ -7,15 +7,16 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 #tabs{display:flex;align-items:flex-end;height:42px;padding:7px 0 0 8px;gap:4px;background:var(--bg)}
 .pbadge{}
 #pbadge{display:none;margin:0 10px 6px -2px;padding:2px 10px;border-radius:10px;background:var(--accent);color:var(--bg);font:600 11px 'Segoe UI',sans-serif;align-self:center;letter-spacing:.03em}
-#pbadge.on{display:block}
+#pbadge.on{display:block;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
 .brand{width:22px;height:22px;margin:0 8px 6px 2px;flex:none;pointer-events:none}
 #list{display:flex;gap:2px;align-items:flex-end;min-width:0;flex:0 1 auto}
-.tab{display:flex;align-items:center;gap:8px;flex:0 1 220px;min-width:40px;height:35px;padding:0 8px 0 12px;background:transparent;border-radius:10px 10px 0 0;color:var(--mut);cursor:default;position:relative}
+.tab{display:flex;align-items:center;gap:8px;flex:0 1 220px;min-width:40px;height:35px;padding:0 8px 0 12px;background:transparent;border-radius:10px 10px 0 0;color:var(--mut);cursor:default;position:relative;transform-origin:left bottom;transition:background-color .18s ease,color .18s ease}
 .tab:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
 .tab.on{background:var(--bar);color:var(--hi)}
-.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px;background:radial-gradient(circle at var(--c),transparent 10px,var(--bar) 10.5px)}
-.tab.on::before{left:-10px;--c:0 0}
-.tab.on::after{right:-10px;--c:100% 0}
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:10px;height:10px;opacity:0;transition:opacity .18s ease;background:radial-gradient(circle at var(--c),transparent 10px,var(--bar) 10.5px)}
+.tab::before{left:-10px;--c:0 0}
+.tab::after{right:-10px;--c:100% 0}
+.tab.on::before,.tab.on::after{opacity:1}
 .tab.zz span{opacity:.5;font-style:italic}
 .tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tab b{width:18px;height:18px;flex:none;border-radius:50%;text-align:center;line-height:17px;font-weight:400;color:var(--mut)}
@@ -37,12 +38,12 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 #url{padding-right:42px}
 #url.z{padding-right:104px}
 #zoom{display:none;position:absolute;right:38px;top:4px;height:24px;padding:0 10px;border:0;border-radius:12px;background:color-mix(in srgb,var(--fg) 14%,transparent);color:var(--fg);font:12px 'Segoe UI',sans-serif}
-#zoom.on{display:block}
+#zoom.on{display:block;animation:pop .2s cubic-bezier(.3,1.5,.5,1)}
 #zoom:hover{background:color-mix(in srgb,var(--fg) 24%,transparent)}
 .sep{width:1px;height:20px;background:var(--line);margin:0 4px;flex:none}
 #url{flex:1;width:100%;height:32px;border:1px solid transparent;border-radius:16px;background:var(--tab);color:var(--fg);padding:0 16px;outline:none;user-select:text;font:inherit}
 #find{display:none;align-items:center;gap:6px;height:44px;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line)}
-#find.on{display:flex}
+#find.on{display:flex;animation:slidedown .2s cubic-bezier(.2,.8,.2,1)}
 #fq{width:280px;height:30px;border:1px solid var(--line);border-radius:15px;background:var(--tab);color:var(--fg);padding:0 14px;outline:none;font:inherit;user-select:text}
 #fq:focus{border-color:var(--mut)}
 #fc{color:var(--mut);min-width:90px;padding-left:6px}
@@ -51,6 +52,25 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 .dl.busy::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.25}}
 #url:focus{border-color:var(--mut);background:var(--bg)}
+body,#tabs,#bar,#find{transition:background-color .25s ease,border-color .25s ease}
+body{animation:fadein .3s ease}
+.nav,#add,#win button,#zoom{transition:background-color .15s ease,color .15s ease,transform .12s ease}
+.nav:active,#add:active{transform:scale(.88)}
+.nav svg{transition:fill .2s ease,stroke .2s ease}
+#url{transition:border-color .18s ease,background-color .18s ease,box-shadow .2s ease}
+#url:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+#star.on svg{animation:starpop .35s cubic-bezier(.3,1.6,.5,1)}
+#rel.spin svg{animation:spin .5s cubic-bezier(.4,0,.2,1)}
+.tab.new{animation:tabin .24s cubic-bezier(.2,.8,.2,1)}
+.tab.out{animation:tabout .17s ease forwards;pointer-events:none}
+@keyframes fadein{from{opacity:0}}
+@keyframes tabin{from{opacity:0;transform:translateY(10px) scaleX(.8)}}
+@keyframes tabout{to{opacity:0;transform:scaleX(.7);flex-basis:0;min-width:0;padding:0}}
+@keyframes slidedown{from{opacity:0;transform:translateY(-8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes starpop{0%{transform:scale(.55) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="tabs"><img class="brand" src="__LOGO__"><span id="pbadge">Private</span><div id="list"></div><button id="add" title="New tab (Ctrl+T)">+</button><div id="grow"></div>
 <div id="win"><button id="mn" title="Minimize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="5" x2="9" y2="5"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1.5" y="1.5" width="7" height="7"/></svg></button><button id="x" title="Close"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></button></div></div>
@@ -91,7 +111,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>send({cmd:'ope
 $('add').onclick=()=>send({cmd:'new'});
 $('back').onclick=()=>send({cmd:'back'});
 $('fwd').onclick=()=>send({cmd:'fwd'});
-$('rel').onclick=()=>send({cmd:'reload'});
+$('rel').onclick=()=>{send({cmd:'reload'});const b=$('rel');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')};
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter'){send({cmd:'nav',url:$('url').value});e.target.blur()}});
 $('url').addEventListener('focus',e=>e.target.select());
 addEventListener('keydown',e=>{
@@ -108,6 +128,30 @@ addEventListener('keydown',e=>{
   if(e.key==='d'){send({cmd:'bookmark'});e.preventDefault()}
   if(e.key==='l'){$('url').focus();e.preventDefault()}
 });
+const tabEls=new Map();let firstState=true;
+// update tabs in place (not rebuilt) so color changes can transition and only new tabs animate in
+function syncTabs(s){
+  const l=$('list'),seen=new Set();
+  s.tabs.forEach((t,i)=>{
+    seen.add(t.id);
+    let d=tabEls.get(t.id);
+    if(!d){
+      d=document.createElement('div');d.className='tab';
+      d.innerHTML='<span></span><b>\u00d7</b>';
+      d.onclick=()=>send({cmd:'switch',id:t.id});
+      d.lastChild.onclick=e=>{e.stopPropagation();send({cmd:'close',id:t.id})};
+      if(!firstState){d.classList.add('new');d.addEventListener('animationend',()=>d.classList.remove('new'),{once:true})}
+      tabEls.set(t.id,d);
+    }
+    d.classList.toggle('on',t.id===s.active);d.classList.toggle('zz',!!t.sleeping);
+    d.title=t.sleeping?'Sleeping tab \u2014 click to wake':'';
+    const txt=t.title||'New Tab';if(d.firstChild.textContent!==txt)d.firstChild.textContent=txt;
+    const kids=[...l.children].filter(c=>!c.classList.contains('out'));
+    if(kids[i]!==d)l.insertBefore(d,kids[i]||null);
+  });
+  for(const [id,d] of [...tabEls]){if(!seen.has(id)){tabEls.delete(id);d.classList.add('out');setTimeout(()=>d.remove(),180)}}
+  firstState=false;
+}
 window.wave={
   openFind(){$('find').classList.add('on');$('fq').focus();$('fq').select();if($('fq').value)doFind(false,true)},
   closeFind(){$('find').classList.remove('on');$('fc').textContent=''},
@@ -118,15 +162,7 @@ window.wave={
     :'<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="none" stroke="currentColor"><rect x="1.5" y="1.5" width="7" height="7"/></svg>'},state(s){
   if(s.theme){const r=document.documentElement.style;for(const k of ['bg','bar','tab','fg','mut','line','accent'])r.setProperty('--'+k,s.theme[k]);r.setProperty('--hi',s.theme.fg)}
   $('star').classList.toggle('on',!!s.bookmarked);$('pbadge').classList.toggle('on',!!s.private);{const z=Math.round(s.zoom||100),b=$('zoom');b.classList.toggle('on',z!==100);b.textContent=z+'%';$('url').classList.toggle('z',z!==100)}$('menu').classList.toggle('busy',s.downloading>0);
-  const l=$('list');l.innerHTML='';
-  for(const t of s.tabs){
-    const d=document.createElement('div');d.className='tab'+(t.id===s.active?' on':'')+(t.sleeping?' zz':'');if(t.sleeping)d.title='Sleeping tab — click to wake';
-    const n=document.createElement('span');n.textContent=t.title||'New Tab';
-    const x=document.createElement('b');x.textContent='×';
-    x.onclick=e=>{e.stopPropagation();send({cmd:'close',id:t.id})};
-    d.onclick=()=>send({cmd:'switch',id:t.id});
-    d.append(n,x);l.append(d);
-  }
+  syncTabs(s);
   const a=s.tabs.find(t=>t.id===s.active);
   if(a&&document.activeElement!==$('url'))$('url').value=a.url||'';
 }};

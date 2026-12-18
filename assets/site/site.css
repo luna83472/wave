@@ -76,3 +76,27 @@ main p{margin:8px 0}main ul{margin:8px 0 8px 22px}
 code{font-family:Consolas,monospace}
 a.btn{display:inline-block}
 
+
+/* motion */
+body,header,input,select,textarea,.btn,.row,.ext,.theme,.tile i{transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+main{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.hero>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.07s}
+.hero>*:nth-child(3){animation-delay:.14s}
+.tile{transition:background-color .2s ease,color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-3px)}
+.tile:nth-child(1){animation-delay:.14s}.tile:nth-child(2){animation-delay:.18s}.tile:nth-child(3){animation-delay:.22s}.tile:nth-child(4){animation-delay:.26s}
+.tile:nth-child(5){animation-delay:.3s}.tile:nth-child(6){animation-delay:.34s}.tile:nth-child(7){animation-delay:.38s}.tile:nth-child(8){animation-delay:.42s}
+.tiles .tile{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.theme{transition:border-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)}
+.theme:hover{transform:translateY(-3px)}
+.btn{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .12s ease,opacity .2s ease}
+.btn:active{transform:scale(.97)}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.hero input{transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease}
+.hero input:focus{transform:scale(1.015)}
+nav a{transition:background-color .2s ease,color .2s ease}
+.sw{transition:background-color .2s ease}
+.sw::after{transition:left .2s cubic-bezier(.3,1.4,.5,1),background-color .2s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

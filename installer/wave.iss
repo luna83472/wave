@@ -1,6 +1,6 @@
 ; Wave installer — build with:  ISCC installer\wave.iss   (after: cargo build --release)
 #define AppName "Wave"
-#define AppVersion "0.1.0"
+#define AppVersion "0.0.2"
 
 [Setup]
 AppId={{7B1F6A52-3C0E-4C8B-9E55-0A1B2C3D4E5F}
