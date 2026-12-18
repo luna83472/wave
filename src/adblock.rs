@@ -19,8 +19,12 @@ const DOMAINS: &[&str] = &[
     "popcash.net", "propellerads.com", "adsterra.com", "onclickads.net", "a-ads.com", "ero-advertising.com",
     "realsrv.com", "tsyndicate.com", "trafficstars.com", "trafficfactory.biz", "tubecorporate.com",
     // anti-adblock proxy used by some adult sites to serve ads from a "clean" domain
-    "flffetre.net",
+    "flffetre.net", "bkcdn.net", "optvz.com",
 ];
+
+/// First-party ad endpoints: some adult sites serve ads from their own domain, so only the path
+/// gives them away (ad lookups, in-player pre-roll tracking, pop-under info).
+const PATHS: &[&str] = &["/_xa/ads", "/_xa/deep_preroll", "/_xa/tj-ssp", "/_xa/tabinfo"];
 
 /// Bait scripts that sites use to detect blockers. Letting them load avoids the "disable your
 /// adblocker" mode (which swaps in proxied ads), while the real ad requests stay blocked.
@@ -42,7 +46,8 @@ pub fn is_blocked(url: &str) -> bool {
         return false;
     }
     let host = rest.split(['/', '?', '#', ':']).next().unwrap_or("").to_ascii_lowercase();
-    test_host(&host) || DOMAINS.iter().any(|d| host.strip_suffix(d).is_some_and(|p| p.is_empty() || p.ends_with('.')))
+    let path = rest.find('/').map_or("", |i| &rest[i..]);
+    PATHS.iter().any(|p| path.starts_with(p)) || test_host(&host) || DOMAINS.iter().any(|d| host.strip_suffix(d).is_some_and(|p| p.is_empty() || p.ends_with('.')))
 }
 
 fn enabled(store: &Mutex<Store>) -> bool {
@@ -99,6 +104,12 @@ mod tests {
         assert!(!is_blocked("https://static.trafficjunky.com/ab/ads_test.js"), "bait script is allowed");
         assert!(is_blocked("https://static.trafficjunky.com/other.js"));
         assert!(is_blocked("http://flffetre.net/_x/abc"));
+        assert!(is_blocked("https://www.pornhub.com/_xa/ads?zone_id=1&preroll_type=json"));
+        assert!(is_blocked("https://www.pornhub.com/_xa/ads_batch?ads=true"));
+        assert!(is_blocked("https://www.pornhub.com/_xa/deep_preroll?e=play"));
+        assert!(is_blocked("https://z6v2p9a8.bkcdn.net/library/1/x.mp4"));
+        assert!(!is_blocked("https://www.pornhub.com/view_video.php?viewkey=abc"), "normal pages are untouched");
+        assert!(!is_blocked("https://www.pornhub.com/_xa/other"));
         assert!(!is_blocked("about:blank"));
     }
 }
