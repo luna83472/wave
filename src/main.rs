@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod adblock;
 mod crypto;
 mod extapi;
 mod import;
@@ -362,7 +363,7 @@ fn make_tab(window: &tao::window::Window, proxy: &Proxy, store: &Shared, vault: 
     let (p1, p2, p3, p4) = (proxy.clone(), proxy.clone(), proxy.clone(), proxy.clone());
     let (st, pp, vt) = (store.clone(), proxy.clone(), vault.clone());
     let (ds, dp, cs, cp, ip) = (store.clone(), proxy.clone(), store.clone(), proxy.clone(), proxy.clone());
-    WebViewBuilder::new_with_web_context(ctx)
+    let view = WebViewBuilder::new_with_web_context(ctx)
         .with_incognito(private)
         .with_hotkeys_zoom(false) // Wave handles zoom itself (per-site memory)
         .with_initialization_script(if private {
@@ -422,7 +423,9 @@ fn make_tab(window: &tao::window::Window, proxy: &Proxy, store: &Shared, vault: 
         })
         .with_url(url)
         .build_as_child(window)
-        .expect("failed to create tab")
+        .expect("failed to create tab");
+    adblock::attach(&view, store.clone());
+    view
 }
 
 fn main() {

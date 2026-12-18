@@ -126,7 +126,9 @@ fn is_web(url: &str) -> bool {
 /// Browsers keep their databases locked while running, so read a private copy (plus the WAL file).
 fn query<T>(src: &Source, db: &Path, f: impl FnOnce(&Connection) -> rusqlite::Result<T>) -> Result<T, String> {
     let busy = format!("Could not read {} data. Close {} and try again.", src.name, src.name);
-    let tmp = std::env::temp_dir().join(format!("wave-import-{}", std::process::id()));
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tmp = std::env::temp_dir().join(format!("wave-import-{}-{n}", std::process::id()));
     let _ = fs::remove_dir_all(&tmp);
     fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     let result = (|| {
