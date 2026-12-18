@@ -2,13 +2,13 @@
 :root{__VARS__}
 *{box-sizing:border-box;margin:0;user-select:none}
 html,body{height:100%;overflow:hidden}
-html{background:var(--bar)}
+html{background:transparent}
 body{animation:fadein .12s ease}
 button{animation:itemin .22s cubic-bezier(.2,.8,.2,1) both;transition:background-color .12s ease}
 @keyframes fadein{from{opacity:0}}
 @keyframes itemin{from{opacity:0;transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
-body{background:var(--bar);color:var(--fg);font:13.5px "Segoe UI",system-ui,sans-serif;border:1px solid var(--line);padding:8px}
+body{background:var(--bar);color:var(--fg);font:13.5px "Segoe UI",system-ui,sans-serif;border:1px solid var(--line);padding:8px;margin:8px;height:calc(100% - 16px);border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 button{display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--fg);font:inherit;text-align:left;cursor:default}
 button:hover,button:focus-visible{background:color-mix(in srgb,var(--fg) 12%,transparent);outline:none}
 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

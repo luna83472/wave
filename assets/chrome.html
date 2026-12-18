@@ -24,11 +24,11 @@ body{background:var(--bg);color:var(--fg);font:13px "Segoe UI",system-ui,sans-se
 #add{width:28px;height:28px;margin-bottom:4px;flex:none;border:0;border-radius:8px;background:none;color:var(--mut);font-size:18px}
 #add:hover,.nav:hover,#win button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent);color:var(--fg)}
 #grow{flex:1;align-self:stretch;min-width:30px}
-#win{display:flex;align-self:flex-start;height:32px}
-#win button{width:46px;height:32px;border:0;background:none;display:grid;place-items:center;color:color-mix(in srgb,var(--fg) 78%,transparent)}
+#win{display:flex;align-self:flex-start;height:36px;margin-top:-7px}
+#win button{width:48px;height:36px;border:0;background:none;display:grid;place-items:center;color:color-mix(in srgb,var(--fg) 85%,transparent)}
 #win button:hover,#win button:focus-visible{color:var(--fg)}
 #win button svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1}
-#win #x:hover{background:#e81123;color:#fff}
+#win #x:hover{background:#e81123;color:#fff;border-top-right-radius:8px}
 #bar{display:flex;align-items:center;gap:6px;height:46px;padding:0 10px;background:var(--bar);border-bottom:1px solid var(--line)}
 .nav{width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--fg);font-size:16px;display:grid;place-items:center;flex:none}
 .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -73,7 +73,7 @@ body{animation:fadein .3s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="tabs"><img class="brand" src="__LOGO__"><span id="pbadge">Private</span><div id="list"></div><button id="add" title="New tab (Ctrl+T)">+</button><div id="grow"></div>
-<div id="win"><button id="mn" title="Minimize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="5" x2="9" y2="5"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1.5" y="1.5" width="7" height="7"/></svg></button><button id="x" title="Close"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg></button></div></div>
+<div id="win"><button id="mn" title="Minimize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M0 5.5H10"/></svg></button><button id="mx" title="Maximize"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="9" height="9"/></svg></button><button id="x" title="Close"><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></button></div></div>
 <div id="bar">
 <button class="nav" id="back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 <button class="nav" id="fwd" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -158,8 +158,8 @@ window.wave={
   found(n){const c=$('fc');c.classList.toggle('none',n===0&&!!$('fq').value);c.textContent=!$('fq').value?'':n===0?'No matches':n+(n===1?' match':' matches')},
   focusUrl(){$('url').focus();$('url').select()},
   max(m){$('mx').innerHTML=m
-    ?'<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="none" stroke="currentColor"><rect x="3" y="1" width="6" height="6"/><path d="M1,3 V9 H7"/></svg>'
-    :'<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="none" stroke="currentColor"><rect x="1.5" y="1.5" width="7" height="7"/></svg>'},state(s){
+    ?'<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path d="M2.5 2.5V.5h7v7h-2"/><rect x=".5" y="2.5" width="7" height="7"/></svg>'
+    :'<svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x=".5" y=".5" width="9" height="9"/></svg>'},state(s){
   if(s.theme){const r=document.documentElement.style;for(const k of ['bg','bar','tab','fg','mut','line','accent'])r.setProperty('--'+k,s.theme[k]);r.setProperty('--hi',s.theme.fg)}
   $('star').classList.toggle('on',!!s.bookmarked);$('pbadge').classList.toggle('on',!!s.private);{const z=Math.round(s.zoom||100),b=$('zoom');b.classList.toggle('on',z!==100);b.textContent=z+'%';$('url').classList.toggle('z',z!==100)}$('menu').classList.toggle('busy',s.downloading>0);
   syncTabs(s);
