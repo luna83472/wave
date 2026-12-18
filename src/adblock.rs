@@ -18,7 +18,13 @@ const DOMAINS: &[&str] = &[
     "magsrv.com", "adtng.com", "adsco.re", "plugrush.com", "clickadu.com", "hilltopads.net", "popads.net",
     "popcash.net", "propellerads.com", "adsterra.com", "onclickads.net", "a-ads.com", "ero-advertising.com",
     "realsrv.com", "tsyndicate.com", "trafficstars.com", "trafficfactory.biz", "tubecorporate.com",
+    // anti-adblock proxy used by some adult sites to serve ads from a "clean" domain
+    "flffetre.net",
 ];
+
+/// Bait scripts that sites use to detect blockers. Letting them load avoids the "disable your
+/// adblocker" mode (which swaps in proxied ads), while the real ad requests stay blocked.
+const ALLOW: &[&str] = &["static.trafficjunky.com/ab/ads_test.js"];
 
 // debug builds only: lets the end-to-end test treat a local host as an ad domain
 #[cfg(debug_assertions)]
@@ -32,6 +38,9 @@ fn test_host(_: &str) -> bool {
 
 pub fn is_blocked(url: &str) -> bool {
     let Some((_, rest)) = url.split_once("://") else { return false };
+    if ALLOW.iter().any(|a| rest.to_ascii_lowercase().starts_with(a)) {
+        return false;
+    }
     let host = rest.split(['/', '?', '#', ':']).next().unwrap_or("").to_ascii_lowercase();
     test_host(&host) || DOMAINS.iter().any(|d| host.strip_suffix(d).is_some_and(|p| p.is_empty() || p.ends_with('.')))
 }
@@ -87,6 +96,9 @@ mod tests {
         assert!(!is_blocked("https://notdoubleclick.net/"), "must match whole labels, not suffixes of a name");
         assert!(!is_blocked("https://example.com/?u=doubleclick.net"), "only the host counts");
         assert!(!is_blocked("http://wave.com/newtab"));
+        assert!(!is_blocked("https://static.trafficjunky.com/ab/ads_test.js"), "bait script is allowed");
+        assert!(is_blocked("https://static.trafficjunky.com/other.js"));
+        assert!(is_blocked("http://flffetre.net/_x/abc"));
         assert!(!is_blocked("about:blank"));
     }
 }
